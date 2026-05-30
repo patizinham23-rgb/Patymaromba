@@ -1,0 +1,210 @@
+/* =============================================
+   CARD — BEM Component
+   ============================================= */
+
+/* Block */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+/* Subtle gradient top-edge */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-green), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 255, 106, 0.2);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.6),
+    0 0 30px var(--color-green-subtle);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* Elements */
+.card__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--color-green-subtle);
+  border: 1px solid rgba(0, 255, 106, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: var(--space-6);
+  transition: background var(--transition-base);
+}
+
+.card:hover .card__icon {
+  background: rgba(0, 255, 106, 0.12);
+}
+
+.card__title {
+  font-size: var(--fs-xl);
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
+  font-weight: var(--fw-bold);
+}
+
+.card__text {
+  color: var(--color-text-muted);
+  font-size: var(--fs-base);
+  line-height: 1.65;
+}
+
+.card__badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-green-subtle);
+  border: 1px solid rgba(0, 255, 106, 0.2);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--color-green);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: var(--space-4);
+}
+
+/* Modifiers */
+.card--product {
+  padding: var(--space-6);
+  text-align: center;
+  cursor: pointer;
+}
+
+.card--product:hover {
+  border-color: rgba(0, 255, 106, 0.3);
+}
+
+.card__can-img {
+  width: 150px;
+  height: auto;
+  margin: 0 auto var(--space-6);
+  border-radius: var(--radius-md);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.8),
+    0 0 30px rgba(0, 255, 106, 0.08);
+  transition:
+    transform var(--transition-slow),
+    box-shadow var(--transition-slow);
+}
+
+.card--product:hover .card__can-img {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.9),
+    0 0 50px rgba(0, 255, 106, 0.15);
+}
+
+.card__flavor {
+  font-family: var(--font-primary);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-black);
+  text-transform: uppercase;
+  color: var(--color-text);
+  letter-spacing: 1px;
+  margin-bottom: var(--space-2);
+}
+
+.card__desc {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.card__price {
+  margin-top: var(--space-4);
+  font-family: var(--font-primary);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-black);
+  color: var(--color-green);
+}
+
+.card__price span {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  font-weight: var(--fw-normal);
+  font-family: var(--font-body);
+}
+
+/* Testimonial card */
+.card--testimonial {
+  border-left: 3px solid var(--color-green);
+}
+
+.card--testimonial::before {
+  display: none;
+}
+
+.card__quote-mark {
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--color-green);
+  opacity: 0.2;
+  font-family: Georgia, serif;
+  margin-bottom: var(--space-2);
+}
+
+.card__quote {
+  color: var(--color-text);
+  font-size: var(--fs-lg);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: var(--space-6);
+}
+
+.card__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.card__author-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-green-dim), var(--color-green));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--fw-black);
+  font-size: var(--fs-lg);
+  color: #000;
+  flex-shrink: 0;
+}
+
+.card__author-name {
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.card__author-role {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.card__stars {
+  color: var(--color-orange);
+  font-size: var(--fs-lg);
+  margin-bottom: var(--space-4);
+  letter-spacing: 2px;
+}

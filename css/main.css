@@ -1,0 +1,15 @@
+/* =============================================
+   MAIN STYLESHEET — Mansão Maromba
+   Imports all BEM component files
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Inter:wght@400;600;700&display=swap');
+
+@import './components/variables.css';
+@import './components/base.css';
+@import './components/navbar.css';
+@import './components/button.css';
+@import './components/card.css';
+@import './components/hero.css';
+@import './components/carousel.css';
+@import './components/sections.css';
